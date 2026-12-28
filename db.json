@@ -1,0 +1,575 @@
+{
+  "users": [
+    {
+      "id": "u-rahul",
+      "name": "Rahul Verma",
+      "email": "rahul@quizzo.com",
+      "phone": "9876543210",
+      "course": "B.Tech CSE",
+      "role": "student",
+      "passwordHash": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+      "createdAt": "2026-06-10T09:00:00.000Z"
+    },
+    {
+      "id": "u-aman",
+      "name": "Aman Sharma",
+      "email": "aman@quizzo.com",
+      "phone": "9876543211",
+      "course": "BCA",
+      "role": "student",
+      "passwordHash": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+      "createdAt": "2026-06-11T09:00:00.000Z"
+    },
+    {
+      "id": "u-priya",
+      "name": "Priya Singh",
+      "email": "priya@quizzo.com",
+      "phone": "9876543212",
+      "course": "MCA",
+      "role": "student",
+      "passwordHash": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+      "createdAt": "2026-06-12T09:00:00.000Z"
+    },
+    {
+      "id": "u-admin",
+      "name": "Quizzo Host",
+      "email": "admin@quizzo.com",
+      "phone": "9999999999",
+      "course": "Faculty / Host",
+      "role": "admin",
+      "passwordHash": "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9",
+      "createdAt": "2026-06-01T09:00:00.000Z"
+    },
+    {
+      "id": "u-183372db",
+      "name": "Pintu kumar",
+      "email": "pintukr857@gmail.com",
+      "phone": "849839343",
+      "course": "B Tech",
+      "role": "student",
+      "passwordHash": "a1b72c252ddbdf0e383b93625e3f28935e4806b54b179226f864ef586be02325",
+      "createdAt": "2026-12-27T05:49:50.684Z"
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "q-html",
+      "title": "HTML5 Mastery",
+      "category": "HTML",
+      "difficulty": "Beginner",
+      "durationSeconds": 180,
+      "description": "Test your knowledge of semantic HTML5 tags, forms, accessibility, and modern web structure.",
+      "scheduledDate": "Available Now",
+      "createdBy": "u-admin",
+      "questions": [
+        {
+          "id": "html-1",
+          "text": "Which HTML5 element is used to define navigation links?",
+          "options": [
+            "<navigate>",
+            "<nav>",
+            "<links>",
+            "<menu-bar>"
+          ],
+          "correctIndex": 1,
+          "explanation": "The <nav> element represents a section of a page whose purpose is to provide navigation links."
+        },
+        {
+          "id": "html-2",
+          "text": "What is the correct HTML element for playing video files?",
+          "options": [
+            "<media>",
+            "<movie>",
+            "<video>",
+            "<play>"
+          ],
+          "correctIndex": 2,
+          "explanation": "HTML5 introduced the <video> element for embedding video content directly in web pages."
+        },
+        {
+          "id": "html-3",
+          "text": "Which attribute specifies that an input field must be filled out before submitting?",
+          "options": [
+            "validate",
+            "required",
+            "mandatory",
+            "placeholder"
+          ],
+          "correctIndex": 1,
+          "explanation": "The boolean \"required\" attribute enforces that the user must fill in a value before form submission."
+        },
+        {
+          "id": "html-4",
+          "text": "Which HTML tag is used to define an internal style sheet?",
+          "options": [
+            "<css>",
+            "<script>",
+            "<style>",
+            "<link>"
+          ],
+          "correctIndex": 2,
+          "explanation": "The <style> tag is used to embed CSS rules directly inside an HTML document."
+        },
+        {
+          "id": "html-5",
+          "text": "What does the \"alt\" attribute on an <img> tag provide?",
+          "options": [
+            "Image alignment",
+            "Alternative text for screen readers and broken images",
+            "Animation timing",
+            "Image resolution"
+          ],
+          "correctIndex": 1,
+          "explanation": "The alt attribute improves accessibility for screen readers and displays fallback text if the image fails to load."
+        },
+        {
+          "id": "html-6",
+          "text": "Which semantic tag represents independent, self-contained content like a blog post?",
+          "options": [
+            "<section>",
+            "<div>",
+            "<article>",
+            "<aside>"
+          ],
+          "correctIndex": 2,
+          "explanation": "<article> represents a self-contained composition that could be distributed independently."
+        }
+      ]
+    },
+    {
+      "id": "q-css",
+      "title": "CSS3, Flexbox & Grid",
+      "category": "CSS",
+      "difficulty": "Intermediate",
+      "durationSeconds": 180,
+      "description": "Master modern layouts, selectors, specificity, Flexbox, Grid, and responsive design.",
+      "scheduledDate": "Available Now",
+      "createdBy": "u-admin",
+      "questions": [
+        {
+          "id": "css-1",
+          "text": "Which CSS property is used to change the text color of an element?",
+          "options": [
+            "font-color",
+            "text-color",
+            "color",
+            "fgcolor"
+          ],
+          "correctIndex": 2,
+          "explanation": "The \"color\" property sets the foreground color of an element’s text content."
+        },
+        {
+          "id": "css-2",
+          "text": "In Flexbox, which property aligns items along the main axis?",
+          "options": [
+            "align-items",
+            "justify-content",
+            "flex-wrap",
+            "place-items"
+          ],
+          "correctIndex": 1,
+          "explanation": "justify-content distributes space and aligns flex items along the main axis."
+        },
+        {
+          "id": "css-3",
+          "text": "Which CSS unit is relative to the font-size of the root (<html>) element?",
+          "options": [
+            "em",
+            "px",
+            "rem",
+            "vh"
+          ],
+          "correctIndex": 2,
+          "explanation": "rem stands for \"root em\" and is always relative to the root html element font-size."
+        },
+        {
+          "id": "css-4",
+          "text": "How do you create a 3-column equal-width Grid layout?",
+          "options": [
+            "grid-template-columns: 3fr;",
+            "grid-template-columns: repeat(3, 1fr);",
+            "grid-columns: 3;",
+            "display: flex-grid(3);"
+          ],
+          "correctIndex": 1,
+          "explanation": "repeat(3, 1fr) creates three columns that each take an equal fraction of available space."
+        },
+        {
+          "id": "css-5",
+          "text": "Which selector has the highest specificity?",
+          "options": [
+            ".card",
+            "div",
+            "#header",
+            "*"
+          ],
+          "correctIndex": 2,
+          "explanation": "ID selectors (#header) have higher specificity (0,1,0,0) than class (0,0,1,0) or element (0,0,0,1) selectors."
+        },
+        {
+          "id": "css-6",
+          "text": "What does \"box-sizing: border-box\" do?",
+          "options": [
+            "Adds a 3D border around the box",
+            "Includes padding and border in the element’s total width and height",
+            "Hides overflow outside the border",
+            "Removes default margin"
+          ],
+          "correctIndex": 1,
+          "explanation": "border-box makes width and height include content, padding, and border, making layouts predictable."
+        }
+      ]
+    },
+    {
+      "id": "q-js",
+      "title": "JavaScript ES6+ Sprint",
+      "category": "JavaScript",
+      "difficulty": "Intermediate",
+      "durationSeconds": 240,
+      "description": "Deep dive into closures, promises, async/await, array methods, and DOM manipulation.",
+      "scheduledDate": "Available Now",
+      "createdBy": "u-admin",
+      "questions": [
+        {
+          "id": "js-1",
+          "text": "Which keyword declares a block-scoped variable whose reference cannot be reassigned?",
+          "options": [
+            "var",
+            "let",
+            "const",
+            "static"
+          ],
+          "correctIndex": 2,
+          "explanation": "const creates a block-scoped binding that cannot be reassigned after initialization."
+        },
+        {
+          "id": "js-2",
+          "text": "What is the output of: typeof null ?",
+          "options": [
+            "\"null\"",
+            "\"undefined\"",
+            "\"object\"",
+            "\"boolean\""
+          ],
+          "correctIndex": 2,
+          "explanation": "In JavaScript, typeof null returns \"object\" due to a historic quirk in the language specification."
+        },
+        {
+          "id": "js-3",
+          "text": "Which Array method creates a new array with all elements that pass a test?",
+          "options": [
+            "map()",
+            "forEach()",
+            "filter()",
+            "reduce()"
+          ],
+          "correctIndex": 2,
+          "explanation": "filter() returns a shallow copy of the array containing only elements for which the callback returns truthy."
+        },
+        {
+          "id": "js-4",
+          "text": "What does \"async\" before a function declaration ensure?",
+          "options": [
+            "The function runs on a separate CPU thread",
+            "The function always returns a Promise",
+            "The function executes synchronously",
+            "The function cannot throw errors"
+          ],
+          "correctIndex": 1,
+          "explanation": "An async function always wraps its return value in a resolved Promise (or rejected Promise on throw)."
+        },
+        {
+          "id": "js-5",
+          "text": "Which operator checks both value and type equality without type coercion?",
+          "options": [
+            "==",
+            "=",
+            "===",
+            "!=="
+          ],
+          "correctIndex": 2,
+          "explanation": "The strict equality operator (===) compares both value and type without implicit conversion."
+        },
+        {
+          "id": "js-6",
+          "text": "How do you convert a JavaScript object into a JSON string?",
+          "options": [
+            "JSON.parse()",
+            "JSON.stringify()",
+            "Object.toJSON()",
+            "JSON.encode()"
+          ],
+          "correctIndex": 1,
+          "explanation": "JSON.stringify(obj) serializes a JavaScript value or object to a JSON-formatted string."
+        }
+      ]
+    },
+    {
+      "id": "q-python",
+      "title": "Python Fundamentals",
+      "category": "Python",
+      "difficulty": "Beginner",
+      "durationSeconds": 180,
+      "description": "Core Python syntax, data structures, list comprehensions, and functions.",
+      "scheduledDate": "Available Now",
+      "createdBy": "u-admin",
+      "questions": [
+        {
+          "id": "py-1",
+          "text": "Which data type in Python is immutable?",
+          "options": [
+            "list",
+            "dict",
+            "set",
+            "tuple"
+          ],
+          "correctIndex": 3,
+          "explanation": "Tuples are immutable sequences in Python, whereas lists, dicts, and sets are mutable."
+        },
+        {
+          "id": "py-2",
+          "text": "What keyword is used to define a function in Python?",
+          "options": [
+            "function",
+            "func",
+            "def",
+            "define"
+          ],
+          "correctIndex": 2,
+          "explanation": "Python functions are defined using the \"def\" keyword."
+        },
+        {
+          "id": "py-3",
+          "text": "What is the output of len(\"Quizzo\")?",
+          "options": [
+            "5",
+            "6",
+            "7",
+            "Error"
+          ],
+          "correctIndex": 1,
+          "explanation": "\"Quizzo\" has 6 characters: Q-u-i-z-z-o."
+        },
+        {
+          "id": "py-4",
+          "text": "Which operator is used for floor (integer) division in Python?",
+          "options": [
+            "/",
+            "//",
+            "%",
+            "**"
+          ],
+          "correctIndex": 1,
+          "explanation": "// performs floor division, returning the largest integer less than or equal to the quotient."
+        },
+        {
+          "id": "py-5",
+          "text": "How do you start a single-line comment in Python?",
+          "options": [
+            "//",
+            "/*",
+            "#",
+            "--"
+          ],
+          "correctIndex": 2,
+          "explanation": "Python uses the hash symbol (#) for single-line comments."
+        }
+      ]
+    },
+    {
+      "id": "q-gk",
+      "title": "Tech & Computer Science GK",
+      "category": "General Tech",
+      "difficulty": "Mixed",
+      "durationSeconds": 180,
+      "description": "Networking, databases, OS concepts, and general technology trivia.",
+      "scheduledDate": "Available Now",
+      "createdBy": "u-admin",
+      "questions": [
+        {
+          "id": "gk-1",
+          "text": "What does HTTP stand for?",
+          "options": [
+            "HyperText Transfer Protocol",
+            "High Transmission Text Program",
+            "Hyperlink Tracking Terminal Process",
+            "Host Transfer Transport Protocol"
+          ],
+          "correctIndex": 0,
+          "explanation": "HTTP stands for HyperText Transfer Protocol, the foundation of data communication on the Web."
+        },
+        {
+          "id": "gk-2",
+          "text": "Which protocol is used for real-time bidirectional communication over a single TCP connection?",
+          "options": [
+            "FTP",
+            "SMTP",
+            "WebSocket",
+            "POP3"
+          ],
+          "correctIndex": 2,
+          "explanation": "WebSocket enables full-duplex, real-time communication between client and server."
+        },
+        {
+          "id": "gk-3",
+          "text": "In SQL, which command is used to retrieve data from a database?",
+          "options": [
+            "GET",
+            "FETCH",
+            "SELECT",
+            "PULL"
+          ],
+          "correctIndex": 2,
+          "explanation": "The SELECT statement queries and retrieves rows from one or more database tables."
+        },
+        {
+          "id": "gk-4",
+          "text": "Which data structure follows LIFO (Last In, First Out)?",
+          "options": [
+            "Queue",
+            "Stack",
+            "Linked List",
+            "Hash Table"
+          ],
+          "correctIndex": 1,
+          "explanation": "A Stack pushes and pops elements from the top, following Last-In, First-Out order."
+        },
+        {
+          "id": "gk-5",
+          "text": "What is the default port for HTTPS?",
+          "options": [
+            "80",
+            "21",
+            "443",
+            "8080"
+          ],
+          "correctIndex": 2,
+          "explanation": "HTTPS traffic uses port 443 by default (whereas plain HTTP uses port 80)."
+        }
+      ]
+    }
+  ],
+  "attempts": [
+    {
+      "id": "att-1",
+      "userId": "u-rahul",
+      "userName": "Rahul Verma",
+      "quizId": "q-html",
+      "quizTitle": "HTML5 Mastery",
+      "category": "HTML",
+      "mode": "solo",
+      "score": 95,
+      "correctCount": 6,
+      "totalQuestions": 6,
+      "percentage": 100,
+      "timeTakenSeconds": 64,
+      "answers": [
+        1,
+        2,
+        1,
+        2,
+        1,
+        2
+      ],
+      "createdAt": "2026-06-20T10:15:00.000Z"
+    },
+    {
+      "id": "att-2",
+      "userId": "u-rahul",
+      "userName": "Rahul Verma",
+      "quizId": "q-css",
+      "quizTitle": "CSS3, Flexbox & Grid",
+      "category": "CSS",
+      "mode": "solo",
+      "score": 85,
+      "correctCount": 5,
+      "totalQuestions": 6,
+      "percentage": 83,
+      "timeTakenSeconds": 92,
+      "answers": [
+        2,
+        1,
+        2,
+        1,
+        2,
+        0
+      ],
+      "createdAt": "2026-06-22T14:30:00.000Z"
+    },
+    {
+      "id": "att-3",
+      "userId": "u-aman",
+      "userName": "Aman Sharma",
+      "quizId": "q-js",
+      "quizTitle": "JavaScript ES6+ Sprint",
+      "category": "JavaScript",
+      "mode": "live",
+      "score": 90,
+      "correctCount": 5,
+      "totalQuestions": 6,
+      "percentage": 83,
+      "timeTakenSeconds": 105,
+      "answers": [
+        2,
+        2,
+        2,
+        1,
+        2,
+        0
+      ],
+      "createdAt": "2026-06-23T16:00:00.000Z"
+    },
+    {
+      "id": "att-4",
+      "userId": "u-priya",
+      "userName": "Priya Singh",
+      "quizId": "q-python",
+      "quizTitle": "Python Fundamentals",
+      "category": "Python",
+      "mode": "solo",
+      "score": 88,
+      "correctCount": 4,
+      "totalQuestions": 5,
+      "percentage": 80,
+      "timeTakenSeconds": 70,
+      "answers": [
+        3,
+        2,
+        1,
+        1,
+        0
+      ],
+      "createdAt": "2026-06-24T11:20:00.000Z"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "n-32cef1e5",
+      "title": "New Participant Joined",
+      "message": "Pintu kumar registered for Quizzo.",
+      "type": "info",
+      "createdAt": "2026-12-27T05:49:50.684Z"
+    },
+    {
+      "id": "n-1",
+      "title": "Real-Time Live Mode Ready",
+      "message": "Host or join a live quiz room with instant leaderboard updates!",
+      "type": "info",
+      "createdAt": "2026-06-25T08:00:00.000Z"
+    },
+    {
+      "id": "n-2",
+      "title": "New Quiz Added",
+      "message": "JavaScript ES6+ Sprint is now live for practice and multiplayer rooms.",
+      "type": "quiz",
+      "createdAt": "2026-06-24T09:30:00.000Z"
+    },
+    {
+      "id": "n-3",
+      "title": "Leaderboard Updated",
+      "message": "Rahul Verma is currently leading with 95 pts.",
+      "type": "trophy",
+      "createdAt": "2026-06-22T15:00:00.000Z"
+    }
+  ]
+}

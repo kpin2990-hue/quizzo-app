@@ -1,0 +1,953 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quizzo — Real-Time Online Quiz Management System</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="toast-container"></div>
+
+  <!-- Top Navbar -->
+  <nav class="navbar">
+    <div class="brand" onclick="app.navigate('home')">
+      <div class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+      <div>
+        <h2>Quizzo</h2>
+        <p>Real-Time Quiz Management System</p>
+      </div>
+    </div>
+
+    <ul class="nav-links">
+      <li><a onclick="app.navigate('home')" data-nav="home">Home</a></li>
+      <li class="auth-only hidden"><a onclick="app.navigate('quizzes')" data-nav="quizzes">Quizzes</a></li>
+      <li class="auth-only hidden"><a onclick="app.navigate('live')" data-nav="live">Live Arena</a></li>
+      <li id="nav-leaderboard-link" class="hidden"><a onclick="app.navigate('leaderboard')" data-nav="leaderboard">Leaderboard</a></li>
+      <li class="auth-only hidden"><a onclick="app.navigate('results')" data-nav="results">Results</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="btn btn-outline btn-sm" id="theme-toggle-btn" onclick="app.toggleTheme()" title="Switch Dark / Light Mode">
+        <i class="fa-solid fa-moon"></i> Dark
+      </button>
+      <span class="live-pill" id="socket-status">
+        <span class="live-dot"></span> Real-Time Connected
+      </span>
+      <div id="nav-guest-actions" style="display:flex; gap:8px;">
+        <button class="btn btn-outline btn-sm" onclick="app.navigate('login')">
+          <i class="fas fa-user"></i> Login
+        </button>
+        <button class="btn btn-primary btn-sm" onclick="app.navigate('register')">
+          <i class="fas fa-user-plus"></i> Register
+        </button>
+      </div>
+      <div id="nav-user-actions" class="hidden" style="display:flex; align-items:center; gap:10px;">
+        <button class="btn btn-secondary btn-sm" onclick="app.navigate('dashboard')">
+          <i class="fa-solid fa-gauge-high"></i> <span id="nav-user-name">Dashboard</span>
+        </button>
+        <button class="btn btn-outline btn-sm" onclick="app.logout()">
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== PUBLIC HOME VIEW ==================== -->
+  <div id="view-home" class="view">
+    <section class="hero">
+      <div>
+        <div class="hero-badge">
+          <span class="live-dot"></span> Live Multiplayer + Instant Analytics
+        </div>
+        <h1>Test Your Knowledge <br />and <span>Compete</span> in Real Time</h1>
+        <p>
+          Attempt timed quizzes, host or join live multiplayer quiz rooms with room codes,
+          track your performance analytics, and climb the real-time leaderboard.
+        </p>
+        <div class="hero-btns">
+          <button class="btn btn-primary" onclick="app.navigate('quizzes')">
+            <i class="fa-solid fa-play"></i> Start Quiz Now
+          </button>
+          <button class="btn btn-secondary" onclick="app.navigate('live')">
+            <i class="fa-solid fa-bolt"></i> Join / Host Live Quiz
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-preview-header">
+          <span class="badge badge-primary"><i class="fa-solid fa-bolt"></i> Live Room Preview</span>
+          <span class="live-pill"><span class="live-dot"></span> <span id="hero-active-rooms">0</span> Active Rooms</span>
+        </div>
+        <div class="preview-card">
+          <small>Question 3 of 6 • Timer: 00:14</small>
+          <h3>Which protocol enables real-time bidirectional communication?</h3>
+          <div class="preview-options">
+            <div class="preview-opt">A) FTP</div>
+            <div class="preview-opt correct">B) WebSocket ✓</div>
+            <div class="preview-opt">C) SMTP</div>
+            <div class="preview-opt">D) POP3</div>
+          </div>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.88rem; color:var(--muted);">
+          <span><i class="fa-solid fa-users"></i> Instant Speed-Bonus Scoring</span>
+          <span><i class="fa-solid fa-chart-line"></i> Auto-Synced Results</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section">
+      <h2 class="section-title">Everything Included in Quizzo</h2>
+      <p class="section-sub">Complete quiz management, real-time multiplayer rooms, timers, analytics &amp; leaderboard.</p>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-layer-group"></i></div>
+          <h3>Quiz Module</h3>
+          <p>Attempt curated &amp; custom quizzes across HTML, CSS, JavaScript, Python &amp; Tech GK.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:#fdf2f8; color:#db2777;"><i class="fa-solid fa-bolt"></i></div>
+          <h3>Real-Time Live Arena</h3>
+          <p>Host a room with a 6-digit code. Players compete live with synced timers &amp; speed bonuses.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:#fef3c7; color:#d97706;"><i class="fa-solid fa-stopwatch"></i></div>
+          <h3>Smart Timer</h3>
+          <p>Countdown timer for every quiz with automatic submission when time expires.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:#ecfdf5; color:#059669;"><i class="fa-solid fa-trophy"></i></div>
+          <h3>Live Leaderboard</h3>
+          <p>Rankings update automatically in real time across all connected users.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:#eff6ff; color:#2563eb;"><i class="fa-solid fa-square-poll-vertical"></i></div>
+          <h3>Instant Results</h3>
+          <p>Detailed scorecards, accuracy percentages, and answer-by-answer explanations.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Active Rooms Banner on Home (Stats & Leaderboard are restricted to Quiz Conductor / Admin) -->
+    <section class="section" style="padding-top:10px;">
+      <div class="panel" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+        <div>
+          <h2 style="display:flex; align-items:center; gap:10px;"><i class="fa-solid fa-shield-halved" style="color:var(--primary);"></i> Conductor-Controlled Live Stats &amp; Anti-Cheat Exams</h2>
+          <p style="color:var(--muted); font-size:0.92rem; margin-top:4px;">
+            Live Statistics and Live Leaderboards are visible exclusively to the Quiz Conductor (Admin/Host). Login to attempt timed, anti-cheat protected quizzes.
+          </p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="app.navigate('quizzes')"><i class="fa-solid fa-play"></i> Attempt Quiz</button>
+          <button class="btn btn-secondary" onclick="app.navigate('live')"><i class="fa-solid fa-bolt"></i> Live Arena (<span id="home-active-rooms-count">0</span>)</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-grid">
+        <div>
+          <h2><i class="fa-solid fa-graduation-cap"></i> Quizzo</h2>
+          <p style="font-size:0.9rem; color:#94a3b8;">
+            A smart real-time platform to conduct quizzes online, track performance, and compete with others.
+          </p>
+        </div>
+        <div>
+          <h3>Quick Links</h3>
+          <a onclick="app.navigate('home')" style="cursor:pointer;">Home</a>
+          <a onclick="app.navigate('quizzes')" style="cursor:pointer;">Quizzes</a>
+          <a onclick="app.navigate('live')" style="cursor:pointer;">Live Arena</a>
+          <a onclick="app.navigate('leaderboard')" style="cursor:pointer;">Leaderboard</a>
+        </div>
+        <div>
+          <h3>Account</h3>
+          <a onclick="app.navigate('login')" style="cursor:pointer;">Login</a>
+          <a onclick="app.navigate('register')" style="cursor:pointer;">Register</a>
+          <a onclick="app.navigate('dashboard')" style="cursor:pointer;">Dashboard</a>
+          <a onclick="app.navigate('results')" style="cursor:pointer;">Results</a>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2026 Quizzo Real-Time Quiz Management System. All Rights Reserved.</div>
+    </footer>
+  </div>
+
+  <!-- ==================== LOGIN VIEW ==================== -->
+  <div id="view-login" class="view hidden">
+    <div class="auth-wrapper">
+      <div class="auth-card">
+        <h1>Welcome Back</h1>
+        <p>Login to continue your quiz journey and track your live rank.</p>
+        <form id="login-form">
+          <div class="form-group">
+            <label>Email Address</label>
+            <div class="input-icon">
+              <i class="fa-solid fa-envelope"></i>
+              <input type="email" id="login-email" placeholder="you@example.com" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <div class="input-icon">
+              <i class="fa-solid fa-lock"></i>
+              <input type="password" id="login-password" placeholder="Enter password" required />
+            </div>
+          </div>
+          <div style="text-align:right; margin-bottom:10px;">
+            <a onclick="app.navigate('reset')" style="font-size:0.84rem; color:var(--primary); font-weight:600; cursor:pointer;">Forgot Password?</a>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%; margin-top:4px;">Sign In</button>
+        </form>
+
+        <p style="text-align:center; margin-top:16px; font-size:0.9rem; color:var(--muted);">
+          Don't have an account? <a onclick="app.navigate('register')" style="color:var(--primary); font-weight:700; cursor:pointer;">Register</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== REGISTER VIEW ==================== -->
+  <div id="view-register" class="view hidden">
+    <div class="auth-wrapper">
+      <div class="auth-card">
+        <h1>Create Account</h1>
+        <p>Join Quizzo and start competing in solo and live quizzes.</p>
+        <form id="register-form">
+          <div class="form-group">
+            <label>Full Name</label>
+            <div class="input-icon">
+              <i class="fa-solid fa-user"></i>
+              <input type="text" id="reg-name" placeholder="Full Name" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <div class="input-icon">
+              <i class="fa-solid fa-envelope"></i>
+              <input type="email" id="reg-email" placeholder="Email Address" required />
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div class="form-group">
+              <label>Mobile Number</label>
+              <div class="input-icon">
+                <i class="fa-solid fa-phone"></i>
+                <input type="text" id="reg-phone" placeholder="9876543210" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Course / Class</label>
+              <div class="input-icon">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <input type="text" id="reg-course" placeholder="B.Tech / BCA" />
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <div class="input-icon">
+              <i class="fa-solid fa-lock"></i>
+              <input type="password" id="reg-password" placeholder="e.g. Rahul@123" required oninput="app.updatePwRules(this.value, 'reg-pw-rules')" />
+            </div>
+            <div class="pw-rules" id="reg-pw-rules">
+              <span class="pw-rule" data-rule="len">8+ Chars</span>
+              <span class="pw-rule" data-rule="upper">Capital (A-Z)</span>
+              <span class="pw-rule" data-rule="lower">Small (a-z)</span>
+              <span class="pw-rule" data-rule="num">Number (0-9)</span>
+              <span class="pw-rule" data-rule="sym">Symbol (@#$!)</span>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%; margin-top:8px;">Create Account</button>
+        </form>
+        <p style="text-align:center; margin-top:16px; font-size:0.9rem; color:var(--muted);">
+          Already have an account? <a onclick="app.navigate('login')" style="color:var(--primary); font-weight:700; cursor:pointer;">Login</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== RESET PASSWORD VIEW (REAL-TIME OTP) ==================== -->
+  <div id="view-reset" class="view hidden">
+    <div class="auth-wrapper">
+      <div class="auth-card">
+        <h1>Reset Password via OTP</h1>
+        <p>Enter your registered email to receive a real-time 6-digit OTP, then set a new strong password.</p>
+
+        <div class="form-group">
+          <label>Registered Email Address</label>
+          <div style="display:flex; gap:8px;">
+            <div class="input-icon" style="flex:1;">
+              <i class="fa-solid fa-envelope"></i>
+              <input type="email" id="reset-email" placeholder="you@example.com" required />
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="app.requestResetOtp()">Send OTP</button>
+          </div>
+        </div>
+
+        <div id="reset-otp-live-box" class="hidden" style="background:#ecfdf5; border:1px solid #86efac; color:#166534; padding:10px 14px; border-radius:10px; font-size:0.86rem; margin-bottom:14px;">
+          <i class="fa-solid fa-envelope-open-text"></i> <strong>Real-Time OTP Inbox:</strong> Your OTP is <strong id="reset-otp-preview" style="letter-spacing:2px; font-size:1rem;"></strong> (valid 5 min)
+        </div>
+
+        <form id="reset-form">
+          <div class="form-group">
+            <label>6-Digit OTP</label>
+            <div class="input-icon">
+              <i class="fa-solid fa-shield-keyhole"></i>
+              <input type="text" id="reset-otp" placeholder="Enter 6-digit OTP" maxlength="6" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>New Strong Password</label>
+            <div class="input-icon">
+              <i class="fa-solid fa-lock"></i>
+              <input type="password" id="reset-password" placeholder="e.g. Rahul@123" required oninput="app.updatePwRules(this.value, 'reset-pw-rules')" />
+            </div>
+            <div class="pw-rules" id="reset-pw-rules">
+              <span class="pw-rule" data-rule="len">8+ Chars</span>
+              <span class="pw-rule" data-rule="upper">Capital (A-Z)</span>
+              <span class="pw-rule" data-rule="lower">Small (a-z)</span>
+              <span class="pw-rule" data-rule="num">Number (0-9)</span>
+              <span class="pw-rule" data-rule="sym">Symbol (@#$!)</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Confirm New Password</label>
+            <div class="input-icon">
+              <i class="fa-solid fa-lock"></i>
+              <input type="password" id="reset-confirm-password" placeholder="Re-enter new password" required />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%; margin-top:8px;">Verify OTP &amp; Change Password</button>
+        </form>
+        <p style="text-align:center; margin-top:16px; font-size:0.9rem; color:var(--muted);">
+          Remembered your password? <a onclick="app.navigate('login')" style="color:var(--primary); font-weight:700; cursor:pointer;">Back to Login</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APP SHELL (INTERNAL PAGES) ==================== -->
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar">
+      <button class="sidebar-btn" data-nav="dashboard" onclick="app.navigate('dashboard')">
+        <i class="fa-solid fa-house"></i> Dashboard
+      </button>
+      <button class="sidebar-btn" data-nav="quizzes" onclick="app.navigate('quizzes')">
+        <i class="fa-solid fa-circle-question"></i> All Quizzes
+      </button>
+      <button class="sidebar-btn" data-nav="live" onclick="app.navigate('live')">
+        <i class="fa-solid fa-bolt"></i> Live Quiz Arena
+      </button>
+      <button class="sidebar-btn hidden" id="sidebar-leaderboard-btn" data-nav="leaderboard" onclick="app.navigate('leaderboard')">
+        <i class="fa-solid fa-trophy"></i> Live Leaderboard
+      </button>
+      <button class="sidebar-btn" data-nav="results" onclick="app.navigate('results')">
+        <i class="fa-solid fa-square-poll-vertical"></i> Results &amp; Data
+      </button>
+      <button class="sidebar-btn hidden" id="sidebar-admin-btn" data-nav="admin" onclick="app.navigate('admin')">
+        <i class="fa-solid fa-shield-halved"></i> Admin Conduct
+      </button>
+      <button class="sidebar-btn hidden" id="sidebar-create-btn" data-nav="create" onclick="app.openCreateQuiz()">
+        <i class="fa-solid fa-plus-circle"></i> Create Quiz
+      </button>
+      <button class="sidebar-btn" data-nav="profile" onclick="app.navigate('profile')">
+        <i class="fa-solid fa-user"></i> Profile
+      </button>
+      <button class="sidebar-btn" onclick="app.navigate('home')" style="margin-top:auto;">
+        <i class="fa-solid fa-globe"></i> Public Home
+      </button>
+    </aside>
+
+    <main class="app-main">
+      <!-- DASHBOARD -->
+      <section id="view-dashboard" class="app-view hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:22px;">
+          <div>
+            <h1 style="font-size:1.6rem;">Welcome Back, <span id="dash-username">Student</span> 👋</h1>
+            <p style="color:var(--muted); font-size:0.92rem;">Here is your real-time quiz activity and performance overview.</p>
+          </div>
+          <div style="display:flex; gap:10px;">
+            <button class="btn btn-secondary" onclick="app.navigate('live')"><i class="fa-solid fa-bolt"></i> Live Arena</button>
+            <button class="btn btn-primary" onclick="app.navigate('quizzes')"><i class="fa-solid fa-play"></i> Start Quiz</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div>
+              <h3 id="kpi-quizzes">0</h3>
+              <p>Available Quizzes</p>
+            </div>
+            <div class="kpi-icon" style="background:#eef2ff; color:var(--primary);"><i class="fa-solid fa-circle-question"></i></div>
+          </div>
+          <div class="kpi-card">
+            <div>
+              <h3 id="kpi-rank">#--</h3>
+              <p>Your Live Rank</p>
+            </div>
+            <div class="kpi-icon" style="background:#fef3c7; color:#d97706;"><i class="fa-solid fa-trophy"></i></div>
+          </div>
+          <div class="kpi-card">
+            <div>
+              <h3 id="kpi-avg">0%</h3>
+              <p>Average Accuracy</p>
+            </div>
+            <div class="kpi-icon" style="background:#dcfce7; color:#16a34a;"><i class="fa-solid fa-chart-line"></i></div>
+          </div>
+          <div class="kpi-card">
+            <div>
+              <h3 id="kpi-attempts">0</h3>
+              <p>Quizzes Completed</p>
+            </div>
+            <div class="kpi-icon" style="background:#fdf2f8; color:#db2777;"><i class="fa-solid fa-check-double"></i></div>
+          </div>
+        </div>
+
+        <div class="live-grid" style="margin-bottom:24px;">
+          <div class="panel">
+            <div class="panel-head">
+              <h3><i class="fa-solid fa-chart-simple" style="color:var(--primary);"></i> Performance Overview by Category</h3>
+            </div>
+            <div id="dash-category-progress"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h3><i class="fa-solid fa-bell" style="color:#f59e0b;"></i> Live Notifications</h3>
+              <span class="live-pill"><span class="live-dot"></span> Real-Time</span>
+            </div>
+            <div id="dash-notifications" style="max-height:240px; overflow-y:auto;"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Recent Quiz Attempts</h3>
+            <button class="btn btn-secondary btn-sm" onclick="app.navigate('results')">View All Results</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Quiz</th>
+                  <th>Player</th>
+                  <th>Mode</th>
+                  <th>Score</th>
+                  <th>Accuracy</th>
+                  <th>Date</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="dash-recent-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- QUIZZES CATALOG -->
+      <section id="view-quizzes" class="app-view hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+          <div>
+            <h1 style="font-size:1.55rem;">Explore Quizzes</h1>
+            <p style="color:var(--muted); font-size:0.9rem;">Play solo with a countdown timer or host a real-time multiplayer room.</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <div class="input-icon" style="padding:7px 12px;">
+              <i class="fa-solid fa-search"></i>
+              <input type="text" id="quiz-search" placeholder="Search quizzes..." oninput="app.renderQuizzes()" />
+            </div>
+            <select id="quiz-category-filter" class="input-icon" style="padding:7px 12px;" onchange="app.renderQuizzes()">
+              <option value="all">All Categories</option>
+            </select>
+          </div>
+        </div>
+        <div id="quizzes-grid" class="quiz-grid"></div>
+      </section>
+
+      <!-- SOLO QUIZ PLAYER -->
+      <section id="view-play" class="app-view hidden">
+        <div class="player-container">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+            <div>
+              <h2 id="play-quiz-title">Quiz Title</h2>
+              <p id="play-quiz-meta" style="color:var(--muted); font-size:0.88rem;"></p>
+            </div>
+            <div class="timer-pill" id="play-timer">
+              <i class="fa-solid fa-stopwatch"></i> <span id="play-timer-text">03:00</span>
+            </div>
+          </div>
+
+          <div id="play-anticheat-banner" style="background:#fef3c7; border:1px solid #fcd34d; color:#92400e; padding:10px 14px; border-radius:10px; font-size:0.84rem; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <span><i class="fa-solid fa-shield-halved"></i> <strong>Anti-Cheat Active:</strong> Questions shuffled • Copy/Right-click disabled • Do not switch tabs (3 warnings = auto-submit)</span>
+            <span class="badge badge-danger" id="play-warnings-badge">Warnings: 0 / 3</span>
+          </div>
+
+          <div class="progress-track" style="margin-bottom:16px;">
+            <div class="progress-fill" id="play-progress-bar" style="width:0%;"></div>
+          </div>
+
+          <div class="q-nav-dots" id="play-dots"></div>
+
+          <div class="question-box">
+            <small style="color:var(--primary); font-weight:700;" id="play-q-counter">Question 1 of 5</small>
+            <h2 id="play-q-text" style="margin-top:8px; font-size:1.25rem;"></h2>
+            <div class="options-list" id="play-options"></div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <button class="btn btn-outline" id="play-prev-btn" onclick="app.prevQuestion()">
+              <i class="fa-solid fa-arrow-left"></i> Previous
+            </button>
+            <div style="display:flex; gap:10px;">
+              <button class="btn btn-secondary" id="play-next-btn" onclick="app.nextQuestion()">
+                Next <i class="fa-solid fa-arrow-right"></i>
+              </button>
+              <button class="btn btn-success" onclick="app.submitSoloQuiz()">
+                <i class="fa-solid fa-paper-plane"></i> Submit Quiz
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESULT & ANSWER REVIEW -->
+      <section id="view-result" class="app-view hidden">
+        <div class="player-container">
+          <div class="panel" style="text-align:center; margin-bottom:24px;">
+            <span class="badge badge-primary" id="res-badge">Quiz Completed</span>
+            <h1 id="res-title" style="margin:10px 0 4px;">Quiz Result</h1>
+            <p id="res-subtitle" style="color:var(--muted);"></p>
+
+            <div class="kpi-grid" style="margin-top:22px; text-align:left;">
+              <div class="kpi-card">
+                <div><h3 id="res-score">0/100</h3><p>Final Score</p></div>
+                <div class="kpi-icon" style="background:#eef2ff; color:var(--primary);"><i class="fa-solid fa-star"></i></div>
+              </div>
+              <div class="kpi-card">
+                <div><h3 id="res-accuracy">0%</h3><p>Accuracy</p></div>
+                <div class="kpi-icon" style="background:#dcfce7; color:#16a34a;"><i class="fa-solid fa-bullseye"></i></div>
+              </div>
+              <div class="kpi-card">
+                <div><h3 id="res-correct">0/0</h3><p>Correct Answers</p></div>
+                <div class="kpi-icon" style="background:#fef3c7; color:#d97706;"><i class="fa-solid fa-check"></i></div>
+              </div>
+              <div class="kpi-card">
+                <div><h3 id="res-time">0s</h3><p>Time Taken</p></div>
+                <div class="kpi-icon" style="background:#fdf2f8; color:#db2777;"><i class="fa-solid fa-clock"></i></div>
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:center; gap:12px; margin-top:10px; flex-wrap:wrap;">
+              <button class="btn btn-primary" onclick="app.navigate('quizzes')">Play Another Quiz</button>
+              <button class="btn btn-secondary" onclick="app.navigate('leaderboard')">View Leaderboard</button>
+              <button class="btn btn-outline" onclick="window.print()"><i class="fa-solid fa-print"></i> Print / Save PDF</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h3><i class="fa-solid fa-list-check"></i> Detailed Answer Breakdown</h3>
+            </div>
+            <div id="res-breakdown"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- REAL-TIME LIVE QUIZ ARENA -->
+      <section id="view-live" class="app-view hidden">
+        <!-- Lobby -->
+        <div id="live-lobby">
+          <div style="margin-bottom:20px;">
+            <h1 style="font-size:1.6rem;"><i class="fa-solid fa-bolt" style="color:var(--primary);"></i> Real-Time Live Quiz Arena</h1>
+            <p style="color:var(--muted);">Host a live multiplayer quiz or join an active room with a 6-character code.</p>
+          </div>
+
+          <div class="live-grid">
+            <div class="panel">
+              <div class="panel-head">
+                <h3><i class="fa-solid fa-right-to-bracket" style="color:var(--success);"></i> Join a Live Room</h3>
+              </div>
+              <div class="form-group">
+                <label>Your Display Name</label>
+                <div class="input-icon">
+                  <i class="fa-solid fa-user"></i>
+                  <input type="text" id="live-player-name" placeholder="Enter your name" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Room Code</label>
+                <div class="input-icon">
+                  <i class="fa-solid fa-key"></i>
+                  <input type="text" id="live-join-code" placeholder="e.g. QZ4821" style="text-transform:uppercase; font-weight:700; letter-spacing:2px;" />
+                </div>
+              </div>
+              <button class="btn btn-success" style="width:100%;" onclick="app.joinLiveRoom()">
+                <i class="fa-solid fa-bolt"></i> Join Room Now
+              </button>
+
+              <div style="margin-top:22px;">
+                <h4 style="font-size:0.92rem; margin-bottom:10px; color:var(--muted);">Active Public Rooms</h4>
+                <div id="live-active-rooms-list"></div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h3><i class="fa-solid fa-tower-broadcast" style="color:var(--primary);"></i> Host a New Live Quiz</h3>
+              </div>
+              <div class="form-group">
+                <label>Select Quiz</label>
+                <div class="input-icon">
+                  <i class="fa-solid fa-layer-group"></i>
+                  <select id="live-host-quiz"></select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Seconds Per Question</label>
+                <div class="input-icon">
+                  <i class="fa-solid fa-stopwatch"></i>
+                  <select id="live-host-duration">
+                    <option value="15">15 Seconds (Fast)</option>
+                    <option value="20" selected>20 Seconds (Standard)</option>
+                    <option value="30">30 Seconds (Relaxed)</option>
+                  </select>
+                </div>
+              </div>
+              <button class="btn btn-primary" style="width:100%;" onclick="app.createLiveRoom()">
+                <i class="fa-solid fa-plus"></i> Create Live Room
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Waiting / Active Room -->
+        <div id="live-room-stage" class="hidden">
+          <div class="panel" style="margin-bottom:20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
+            <div>
+              <span class="badge badge-primary" id="room-status-badge">Waiting for Players</span>
+              <h2 id="room-quiz-title" style="margin-top:6px;">Quiz Title</h2>
+              <p style="color:var(--muted); font-size:0.88rem;">Host: <strong id="room-host-name"></strong></p>
+            </div>
+            <div style="text-align:center;">
+              <small style="display:block; color:var(--muted); font-weight:700;">ROOM CODE</small>
+              <div class="room-code-display" id="room-code-text">------</div>
+            </div>
+            <div style="display:flex; gap:10px;">
+              <button class="btn btn-success hidden" id="room-start-btn" onclick="app.startLiveRoom()">
+                <i class="fa-solid fa-play"></i> Start Live Quiz
+              </button>
+              <button class="btn btn-primary hidden" id="room-next-btn" onclick="app.nextLiveQuestion()">
+                Next Question <i class="fa-solid fa-forward"></i>
+              </button>
+              <button class="btn btn-danger btn-sm" onclick="app.leaveLiveRoom()">Leave</button>
+            </div>
+          </div>
+
+          <div class="live-stage-grid">
+            <div class="panel" id="room-main-stage">
+              <!-- Dynamic Waiting / Question / Reveal / Podium content -->
+            </div>
+            <div class="panel" id="room-standings-panel">
+              <div class="panel-head">
+                <h3><i class="fa-solid fa-ranking-star" style="color:#eab308;"></i> Live Standings (Conductor)</h3>
+                <span class="badge badge-primary" id="room-player-count">0 Players</span>
+              </div>
+              <div id="room-players-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GLOBAL LEADERBOARD -->
+      <section id="view-leaderboard" class="app-view hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+          <div>
+            <h1 style="font-size:1.55rem;"><i class="fa-solid fa-trophy" style="color:#eab308;"></i> Real-Time Leaderboard</h1>
+            <p style="color:var(--muted); font-size:0.9rem;">Automatically updates whenever any student completes a solo or live quiz.</p>
+          </div>
+          <select id="leaderboard-quiz-filter" class="input-icon" style="padding:8px 14px;" onchange="app.loadLeaderboard()">
+            <option value="">Overall Rankings</option>
+          </select>
+        </div>
+
+        <div class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Participant</th>
+                  <th>Course</th>
+                  <th>Best Score</th>
+                  <th>Avg Accuracy</th>
+                  <th>Quizzes Taken</th>
+                  <th>Last Quiz</th>
+                </tr>
+              </thead>
+              <tbody id="full-leaderboard-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESULTS & DATA HISTORY -->
+      <section id="view-results" class="app-view hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+          <div>
+            <h1 style="font-size:1.55rem;"><i class="fa-solid fa-square-poll-vertical" style="color:var(--primary);"></i> Quiz Results &amp; Data</h1>
+            <p style="color:var(--muted); font-size:0.9rem;">Complete history of solo and live multiplayer quiz attempts.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-secondary btn-sm hidden" id="filter-all-results" onclick="app.loadResults('all')">All Attempts</button>
+            <button class="btn btn-outline btn-sm" id="filter-my-results" onclick="app.loadResults('mine')">My Attempts</button>
+            <button class="btn btn-primary btn-sm" id="export-csv-btn" onclick="app.exportResultsCSV()"><i class="fa-solid fa-download"></i> Export CSV</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Player</th>
+                  <th>Quiz</th>
+                  <th>Category</th>
+                  <th>Mode</th>
+                  <th>Score</th>
+                  <th>Correct</th>
+                  <th>Accuracy</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody id="results-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- CREATE / EDIT QUIZ -->
+      <section id="view-create" class="app-view hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+          <div>
+            <h1 id="cq-heading" style="font-size:1.55rem;"><i class="fa-solid fa-plus-circle" style="color:var(--primary);"></i> Create New Quiz</h1>
+            <p style="color:var(--muted); font-size:0.9rem;">Build or update a quiz with multiple-choice questions and explanations.</p>
+          </div>
+          <button class="btn btn-outline btn-sm hidden" id="cq-cancel-edit-btn" onclick="app.openCreateQuiz(); app.navigate('quizzes');">Cancel Edit</button>
+        </div>
+
+        <div class="panel">
+          <form id="create-quiz-form">
+            <input type="hidden" id="cq-edit-id" value="" />
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:14px;">
+              <div class="form-group">
+                <label>Quiz Title</label>
+                <div class="input-icon"><input type="text" id="cq-title" placeholder="e.g. React Hooks Quiz" required /></div>
+              </div>
+              <div class="form-group">
+                <label>Category</label>
+                <div class="input-icon"><input type="text" id="cq-category" placeholder="e.g. JavaScript, Science" required /></div>
+              </div>
+              <div class="form-group">
+                <label>Difficulty</label>
+                <div class="input-icon">
+                  <select id="cq-difficulty">
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate">Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Duration (Seconds)</label>
+                <div class="input-icon"><input type="number" id="cq-duration" value="180" min="30" max="3600" required /></div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Description</label>
+              <div class="input-icon"><input type="text" id="cq-description" placeholder="Short description of this quiz" /></div>
+            </div>
+
+            <hr style="border:none; border-top:1px solid var(--border); margin:20px 0;" />
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+              <h3>Questions</h3>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="app.addQuestionBuilderRow()">
+                <i class="fa-solid fa-plus"></i> Add Question
+              </button>
+            </div>
+            <div id="cq-questions-container"></div>
+
+            <button type="submit" class="btn btn-primary" style="margin-top:16px;">
+              <i class="fa-solid fa-check"></i> Publish Quiz
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ADMIN CONDUCT PANEL -->
+      <section id="view-admin" class="app-view hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+          <div>
+            <h1 style="font-size:1.55rem;"><i class="fa-solid fa-shield-halved" style="color:var(--primary);"></i> Admin Quiz Conduct Panel</h1>
+            <p style="color:var(--muted); font-size:0.9rem;">Manage active live rooms, conduct quizzes, edit questions, and monitor registered students.</p>
+          </div>
+          <div style="display:flex; gap:10px;">
+            <button class="btn btn-secondary btn-sm" onclick="app.renderAdminPanel()"><i class="fa-solid fa-rotate"></i> Refresh</button>
+            <button class="btn btn-primary btn-sm" onclick="app.openCreateQuiz()"><i class="fa-solid fa-plus"></i> New Quiz</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div><h3 id="adm-rooms-count">0</h3><p>Active Live Rooms</p></div>
+            <div class="kpi-icon" style="background:#eef2ff; color:var(--primary);"><i class="fa-solid fa-tower-broadcast"></i></div>
+          </div>
+          <div class="kpi-card">
+            <div><h3 id="adm-students-count">0</h3><p>Registered Users</p></div>
+            <div class="kpi-icon" style="background:#dcfce7; color:#16a34a;"><i class="fa-solid fa-users"></i></div>
+          </div>
+          <div class="kpi-card">
+            <div><h3 id="adm-quizzes-count">0</h3><p>Total Quizzes</p></div>
+            <div class="kpi-icon" style="background:#fef3c7; color:#d97706;"><i class="fa-solid fa-layer-group"></i></div>
+          </div>
+          <div class="kpi-card">
+            <div><h3 id="adm-attempts-count">0</h3><p>Total Attempts</p></div>
+            <div class="kpi-icon" style="background:#fdf2f8; color:#db2777;"><i class="fa-solid fa-chart-line"></i></div>
+          </div>
+          <div class="kpi-card">
+            <div><h3 id="adm-questions-count">0</h3><p>Total Questions</p></div>
+            <div class="kpi-icon" style="background:#eff6ff; color:#2563eb;"><i class="fa-solid fa-circle-question"></i></div>
+          </div>
+          <div class="kpi-card">
+            <div><h3 id="adm-topscore-count">0</h3><p>Top Score</p></div>
+            <div class="kpi-icon" style="background:#fef2f2; color:#dc2626;"><i class="fa-solid fa-trophy"></i></div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-bottom:20px;">
+          <div class="panel-head">
+            <h3><i class="fa-solid fa-trophy" style="color:#eab308;"></i> Conductor Live Leaderboard</h3>
+            <span class="live-pill"><span class="live-dot"></span> Real-Time</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Participant</th>
+                  <th>Course</th>
+                  <th>Best Score</th>
+                  <th>Avg Accuracy</th>
+                  <th>Quizzes Taken</th>
+                  <th>Last Quiz</th>
+                </tr>
+              </thead>
+              <tbody id="adm-leaderboard-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-bottom:20px;">
+          <div class="panel-head">
+            <h3><i class="fa-solid fa-bolt" style="color:var(--primary);"></i> Active Live Quiz Rooms</h3>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Room Code</th>
+                  <th>Quiz</th>
+                  <th>Host</th>
+                  <th>Players</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="adm-rooms-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-bottom:20px;">
+          <div class="panel-head">
+            <h3><i class="fa-solid fa-list-check" style="color:var(--primary);"></i> Conduct &amp; Manage Quizzes</h3>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Quiz Title</th>
+                  <th>Category</th>
+                  <th>Questions</th>
+                  <th>Duration</th>
+                  <th>Conduct / Manage</th>
+                </tr>
+              </thead>
+              <tbody id="adm-quizzes-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3><i class="fa-solid fa-user-graduate" style="color:var(--success);"></i> Registered Students &amp; Users</h3>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Mobile</th>
+                  <th>Course</th>
+                  <th>Role</th>
+                  <th>Attempts</th>
+                  <th>Best Score</th>
+                </tr>
+              </thead>
+              <tbody id="adm-students-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROFILE -->
+      <section id="view-profile" class="app-view hidden">
+        <div class="panel" style="max-width:600px;">
+          <div class="panel-head">
+            <h2><i class="fa-solid fa-user-circle" style="color:var(--primary);"></i> My Profile</h2>
+          </div>
+          <div id="profile-guest-msg" class="hidden">
+            <p style="color:var(--muted); margin-bottom:14px;">Please login or register to view and edit your profile.</p>
+            <button class="btn btn-primary" onclick="app.navigate('login')">Go to Login</button>
+          </div>
+          <form id="profile-form" class="hidden">
+            <div class="form-group">
+              <label>Full Name</label>
+              <div class="input-icon"><input type="text" id="prof-name" required /></div>
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <div class="input-icon"><input type="email" id="prof-email" disabled /></div>
+            </div>
+            <div class="form-group">
+              <label>Phone</label>
+              <div class="input-icon"><input type="text" id="prof-phone" /></div>
+            </div>
+            <div class="form-group">
+              <label>Course / Department</label>
+              <div class="input-icon"><input type="text" id="prof-course" /></div>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="offline-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+node_modules/
+data/db.json
+data/quizzo.db*
+.env
+.DS_Store
+*.log
